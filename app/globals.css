@@ -25,6 +25,7 @@ body {
   font-feature-settings: "ss01" on;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 ::selection {
@@ -61,10 +62,10 @@ body {
 }
 
 .glass-panel {
-  background: rgba(248, 246, 242, 0.72);
+  background: rgba(248, 246, 242, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(198, 166, 107, 0.28);
+  border: 1px solid rgba(198, 166, 107, 0.32);
 }
 
 .btn-press {

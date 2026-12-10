@@ -45,7 +45,7 @@ export function About() {
         start: "top top",
         end: () => `+=${Math.max(panels.scrollHeight - window.innerHeight * 0.2, window.innerHeight)}`,
         pin: image,
-        pinSpacing: false,
+        pinSpacing: true,
         scrub: true,
       });
       panelEls.forEach((panel, index) => {
@@ -96,7 +96,7 @@ export function About() {
             className="object-cover"
             sizes="(min-width: 1024px) 48vw, 100vw"
           />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal/25 to-transparent" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-gold/10 to-transparent" />
         </div>
 
         <div ref={panelsRef} className="flex flex-col gap-16 lg:gap-28 lg:py-10">
@@ -134,7 +134,7 @@ export function About() {
             Book a consultation
           </Link>
         </Reveal>
-        <Reveal delay={0.08} className="photo-frame overflow-hidden rounded-[1.75rem] bg-charcoal">
+        <Reveal delay={0.08} className="photo-frame overflow-hidden rounded-[1.75rem] bg-cream">
           <div className="relative overflow-hidden">
             <AutoVideo
               className="aspect-video w-full origin-top-left scale-[1.18] object-cover"

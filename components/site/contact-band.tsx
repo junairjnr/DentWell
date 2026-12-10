@@ -72,7 +72,7 @@ export function ContactBand({ settings }: { settings: Settings }) {
               <Link
                 href="/book"
                 data-cursor="hover"
-                className="btn-press inline-flex h-12 items-center justify-center rounded-full bg-charcoal px-6 text-sm font-medium text-wall hover:bg-charcoal/90"
+                className="btn-press inline-flex h-12 items-center justify-center rounded-full bg-sage px-6 text-sm font-medium text-ink ring-1 ring-gold/30 hover:bg-sage-deep/40"
               >
                 Book appointment
               </Link>
@@ -94,7 +94,7 @@ export function ContactBand({ settings }: { settings: Settings }) {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-charcoal/10 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ivory/40 to-transparent"
           />
         </Reveal>
       </div>

@@ -23,11 +23,12 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
   if (!current) return null;
 
   return (
-    <section className="relative overflow-hidden bg-charcoal text-wall" id="reviews">
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
+    <section className="relative overflow-hidden bg-sage-band text-ink" id="reviews">
+      <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-16 bottom-8 h-64 w-64 rounded-full bg-cream/80 blur-3xl" />
       <div className="relative mx-auto max-w-page section-pad">
         <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <h2 className="display-title max-w-xl text-wall">4.9 on Google, from 84 reviews.</h2>
+          <h2 className="display-title max-w-xl text-ink">4.9 on Google, from 84 reviews.</h2>
           <a
             href={clinic.mapSearch}
             data-cursor="hover"
@@ -37,7 +38,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
           </a>
         </Reveal>
 
-        <div className="relative mt-12 min-h-[14rem] sm:min-h-[16rem]">
+        <div className="relative mt-12 min-h-[14rem] rounded-[1.75rem] bg-ivory/80 p-6 shadow-lift sm:min-h-[16rem] sm:p-10">
           <AnimatePresence mode="wait">
             <motion.blockquote
               key={current.id}
@@ -47,12 +48,12 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               exit={reduce ? undefined : { opacity: 0, y: -16, filter: "blur(6px)" }}
               transition={{ duration: reduce ? 0 : 0.55, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="font-display text-[clamp(1.6rem,3.5vw,2.75rem)] leading-[1.2] tracking-[-0.03em] text-wall">
+              <p className="font-display text-[clamp(1.6rem,3.5vw,2.75rem)] leading-[1.2] tracking-[-0.03em] text-ink">
                 “{current.quote}”
               </p>
               <footer className="mt-8 text-sm">
-                <span className="font-medium text-gold">{current.name}</span>
-                <span className="mt-1 block text-wall/65">{current.source}</span>
+                <span className="font-medium text-gold-deep">{current.name}</span>
+                <span className="mt-1 block text-[#5c534c]">{current.source}</span>
               </footer>
             </motion.blockquote>
           </AnimatePresence>
@@ -62,7 +63,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               type="button"
               aria-label="Previous review"
               data-cursor="hover"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-wall/25 text-wall hover:bg-wall/10"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-cream text-ink hover:bg-sage"
               onClick={() => setIndex((i) => (i - 1 + visible.length) % visible.length)}
             >
               <ChevronLeft className="h-4 w-4" />
@@ -71,7 +72,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               type="button"
               aria-label="Next review"
               data-cursor="hover"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-wall/25 text-wall hover:bg-wall/10"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-cream text-ink hover:bg-sage"
               onClick={() => setIndex((i) => (i + 1) % visible.length)}
             >
               <ChevronRight className="h-4 w-4" />
@@ -82,7 +83,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
                   key={review.id}
                   type="button"
                   aria-label={`Show review ${i + 1}`}
-                  className={`h-1.5 rounded-full transition ${i === index ? "w-8 bg-gold" : "w-3 bg-wall/30"}`}
+                  className={`h-1.5 rounded-full transition ${i === index ? "w-8 bg-gold" : "w-3 bg-gold/30"}`}
                   onClick={() => setIndex(i)}
                 />
               ))}
@@ -90,9 +91,9 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
           </div>
         </div>
 
-        <p className="mt-10 text-sm text-wall/65">
+        <p className="mt-10 text-sm text-[#3f3832]">
           These three lines are the ones shown in Google&apos;s review summary for this clinic.{" "}
-          <Link href="/reviews" className="underline decoration-gold/60 underline-offset-4">
+          <Link href="/reviews" className="underline decoration-gold/70 underline-offset-4">
             More on the reviews page
           </Link>
           .

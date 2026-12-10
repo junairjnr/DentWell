@@ -57,7 +57,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                     height={700}
                     className="h-auto w-full object-cover transition duration-700 ease-settle group-hover:scale-[1.06]"
                   />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/35 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gold/25 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
                 </span>
                 <span className="block px-4 py-3 text-sm text-[#3f3832]">{item.caption}</span>
               </button>
@@ -69,7 +69,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-charcoal/85 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-ivory/88 p-4 backdrop-blur-md"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduce ? undefined : { opacity: 0 }}
@@ -100,7 +100,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                 height={900}
                 className="max-h-[80vh] w-auto rounded-2xl object-contain shadow-depth"
               />
-              <figcaption className="mt-4 text-center text-sm text-wall">{open.caption}</figcaption>
+              <figcaption className="mt-4 text-center text-sm text-ink">{open.caption}</figcaption>
             </motion.figure>
           </motion.div>
         ) : null}

@@ -122,26 +122,27 @@ export function Treatments({ treatments }: { treatments: Treatment[] }) {
           {cards.map((treatment) => (
             <article
               key={treatment.slug}
-              className="group relative h-[70vh] w-[28rem] shrink-0 overflow-hidden rounded-[2rem] bg-charcoal text-wall shadow-depth"
+              className="group relative flex h-[70vh] w-[28rem] shrink-0 flex-col overflow-hidden rounded-[2rem] bg-paper text-ink shadow-lift ring-1 ring-gold/20"
             >
-              <Image
-                src={treatment.image}
-                alt={treatment.imageAlt}
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-                sizes="28rem"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-8">
-                <h3 className="font-display text-3xl tracking-[-0.03em]">{treatment.name}</h3>
-                <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-wall/80">{treatment.summary}</p>
-                <div className="mt-6 flex gap-4 text-sm">
-                  <Link href={`/treatments/${treatment.slug}`} className="font-medium text-gold" data-cursor="hover">
+              <div className="relative min-h-0 flex-1 overflow-hidden">
+                <Image
+                  src={treatment.image}
+                  alt={treatment.imageAlt}
+                  fill
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                  sizes="28rem"
+                />
+              </div>
+              <div className="bg-ivory p-7">
+                <h3 className="font-display text-2xl tracking-[-0.03em] text-ink">{treatment.name}</h3>
+                <p className="mt-2 max-w-[32ch] text-sm leading-relaxed text-[#3f3832]">{treatment.summary}</p>
+                <div className="mt-5 flex gap-4 text-sm">
+                  <Link href={`/treatments/${treatment.slug}`} className="font-medium text-gold-deep" data-cursor="hover">
                     Learn more
                   </Link>
                   <Link
                     href={`/book?treatment=${encodeURIComponent(treatment.name)}`}
-                    className="font-medium text-wall"
+                    className="font-medium text-ink"
                     data-cursor="hover"
                   >
                     Book treatment

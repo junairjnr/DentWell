@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Sora } from "next/font/google";
+import { FloatingActions } from "@/components/site/floating-actions";
+import { OpeningActions } from "@/components/site/opening-actions";
 import { CustomCursor } from "@/components/site/motion";
 import { clinic } from "@/lib/clinic";
 import "./globals.css";
@@ -95,6 +97,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div hidden dangerouslySetInnerHTML={{ __html: `<!-- ${contract} -->` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <CustomCursor />
+        <OpeningActions />
+        <FloatingActions />
         {children}
       </body>
     </html>

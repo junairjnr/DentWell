@@ -106,3 +106,32 @@ Header is transparent until the page scrolls, then ivory with a soft shadow. The
 Do use the clinic photographs and the verified Google figures. Do keep gold for the mark and the main action. Do say when a degree or a statistic has not been published.
 
 Do not invent doctor credentials, patient totals, or review text. Do not cover the photographs with a dark gradient. Do not switch the palette to a generic medical blue. Do not present a static list of times as live availability.
+
+## Agent notes — home palette (Dec 2026)
+
+The home page no longer uses charcoal (`#202A2B`) bands. Keep the clinic photographs bright.
+
+Working combination for agents:
+
+- Ground: ivory `#F8F6F2`, paper `#FBF9F6`, cream `#F3EEE6`
+- Accent: champagne gold `#C6A66B` / gold-deep `#8C6E32`
+- Soft band: sage `#DCE8E3` (`bg-sage-band`, `bg-cream-wash`)
+- Type on light surfaces: ink `#1A1816` and body `#3F3832`
+
+Home surfaces:
+
+- Hero: clinic film/stills stay light. The “Exceptional care…” panel is hidden on the home hero; the heading remains as `sr-only` for the document outline. Overlay washes are ivory, not charcoal.
+- Floating actions: `FloatingActions` in the root layout shows Book appointment and Explore treatments on public pages except `/book` and `/admin`.
+- Opening actions: `OpeningActions` shows those same two actions once, about 0.4s after first open, for 6 seconds (within the 5–7 second window). Close, Escape, choosing an action, or the timer stores `dentwell-opening-actions` in `localStorage` so the prompt does not return.
+- Care at DENTWELL: treatment tile grid (`CareGrid`) after the hero shortcuts. Each tile shows an original gold line icon for that treatment, then the name, and links to `/treatments/[slug]`. Photographs are not used in this grid. Icons live in `care-icons.tsx` and fall back to a tooth mark for an unknown slug. Names still come from existing treatment records. The placement follows a clinic treatment icon grid: icon centered above the label, light bordered card, about six columns on a wide screen and two on a phone. Do not copy another clinic’s icon artwork, brand, or claims.
+- Visit shortcuts: call, WhatsApp, and find-the-clinic cards under the hero.
+- FAQ: “Questions before a visit.” Answers stay within published hours, booking rules, and listed treatments.
+- Trust (`#visit`): `bg-sage-band`, gold primary card, ivory secondary card.
+- About: cream wash; pin spacing stays on so the waiting-room image does not cover Treatments.
+- Treatments desktop rail: ivory card with photograph above, ink labels below. No charcoal gradient over the photos.
+- Reviews: sage band with ivory quote card.
+- Contact book action: sage pill with ink text.
+- Gallery hover: gold wash. Lightbox: ivory overlay.
+- Footer: cream ground, gold-deep labels, ink links. Shared by inner pages through `Shell`.
+
+Do not reintroduce `bg-charcoal`, `from-charcoal`, or dark photo veils on the public home flow. Booking and admin may still use slate for dense controls.

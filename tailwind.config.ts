@@ -52,7 +52,7 @@ const config: Config = {
         "cream-wash":
           "radial-gradient(120% 80% at 100% -10%, rgba(198, 166, 107, 0.22), transparent 55%), radial-gradient(90% 60% at -10% 30%, rgba(220, 232, 227, 0.55), transparent 50%), #F8F6F2",
         "sage-band": "linear-gradient(135deg, #DCE8E3 0%, #F8F6F2 55%, #F3EEE6 100%)",
-        "charcoal-veil": "linear-gradient(180deg, rgba(32,42,43,0.08) 0%, rgba(32,42,43,0.55) 100%)",
+        "ivory-veil": "linear-gradient(180deg, rgba(248,246,242,0.2) 0%, rgba(220,232,227,0.45) 100%)",
       },
       transitionTimingFunction: {
         settle: "cubic-bezier(0.16, 1, 0.3, 1)",

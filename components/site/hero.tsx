@@ -1,11 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Pause, Play } from "lucide-react";
-import { Magnetic, SplitWords } from "./motion";
 
 const slides = [
   { src: "/clinic/operatory.jpg", alt: "Treatment room at DENTWELL" },
@@ -26,10 +24,8 @@ export function Hero() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const mediaY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "18%"]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.08, 1.2]);
-  const copyY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-12%"]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "12%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.04, 1.12]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -71,7 +67,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate min-h-[100svh] overflow-hidden bg-charcoal text-wall"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-ivory text-ink"
     >
       <motion.div className="absolute inset-0" style={{ y: mediaY, scale: mediaScale }}>
         {mode === "video" ? (
@@ -92,9 +88,9 @@ export function Hero() {
             <motion.div
               key={slides[index].src}
               className="absolute inset-0"
-              initial={reduce ? false : { opacity: 0, scale: 1.08 }}
+              initial={reduce ? false : { opacity: 0, scale: 1.06 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={reduce ? undefined : { opacity: 0, scale: 1.04 }}
+              exit={reduce ? undefined : { opacity: 0, scale: 1.03 }}
               transition={{ duration: reduce ? 0 : 1.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <Image src={slides[index].src} alt={slides[index].alt} fill priority className="object-cover" sizes="100vw" />
@@ -103,15 +99,11 @@ export function Hero() {
         )}
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/35 to-charcoal/10"
+          className="absolute inset-0 bg-gradient-to-t from-ivory/35 via-transparent to-ivory/10"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-charcoal/30"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-ivory via-ivory/35 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ivory to-transparent"
         />
       </motion.div>
 
@@ -119,21 +111,21 @@ export function Hero() {
         <button
           type="button"
           onClick={togglePlay}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ivory/90 text-ink shadow-lift backdrop-blur-sm transition hover:bg-gold"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ivory/95 text-ink shadow-lift backdrop-blur-sm transition hover:bg-gold"
           aria-label={paused || mode === "stills" ? "Play the clinic film" : "Pause the clinic film"}
           data-cursor="hover"
         >
           {paused || mode === "stills" ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
         </button>
         {mode === "stills" ? (
-          <div className="flex gap-2 rounded-full bg-ivory/85 px-3 py-2 backdrop-blur-sm">
+          <div className="flex gap-2 rounded-full bg-ivory/90 px-3 py-2 backdrop-blur-sm">
             {slides.map((slide, i) => (
               <button
                 key={slide.src}
                 type="button"
                 aria-label={`Show ${slide.alt}`}
                 data-cursor="hover"
-                className={`h-1.5 rounded-full transition ${i === index ? "w-7 bg-gold" : "w-2.5 bg-ink/25"}`}
+                className={`h-1.5 rounded-full transition ${i === index ? "w-7 bg-gold" : "w-2.5 bg-ink/20"}`}
                 onClick={() => setIndex(i)}
               />
             ))}
@@ -141,59 +133,13 @@ export function Hero() {
         ) : null}
       </div>
 
-      <motion.div
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-page flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20 lg:justify-center lg:pb-24 lg:pt-28"
-        style={{ y: copyY, opacity: copyOpacity }}
-      >
-        <div className="max-w-3xl">
-          <p className="mb-5 text-[12px] font-semibold tracking-[0.22em] text-gold sm:text-[13px]">
-            DENTWELL · THALAKKADATHUR
-          </p>
-          <SplitWords
-            as="h1"
-            text="Exceptional care under the operatory light."
-            className="font-display text-[clamp(2.6rem,7vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.04em] text-wall"
-          />
-          <motion.p
-            className="mt-6 max-w-[38ch] text-[15px] leading-relaxed text-wall/85 sm:text-base"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: reduce ? 0 : 0.55, duration: reduce ? 0 : 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Root canal centre and dental clinic — calm rooms, clear plans, and a time held only for
-            you.
-          </motion.p>
-          <motion.div
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: reduce ? 0 : 0.7, duration: reduce ? 0 : 0.65, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Magnetic>
-              <Link
-                href="/book"
-                data-cursor="hover"
-                className="btn-press inline-flex h-12 items-center justify-center rounded-full bg-gold px-6 text-sm font-medium text-ink shadow-glow hover:bg-[#d4b36a]"
-              >
-                Book an appointment
-              </Link>
-            </Magnetic>
-            <Magnetic>
-              <Link
-                href="/treatments"
-                data-cursor="hover"
-                className="btn-press inline-flex h-12 items-center justify-center rounded-full border border-wall/35 bg-wall/10 px-6 text-sm font-medium text-wall backdrop-blur-sm hover:bg-wall/20"
-              >
-                Explore treatments
-              </Link>
-            </Magnetic>
-          </motion.div>
-        </div>
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-page flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
+        <h1 className="sr-only">Exceptional care under the operatory light.</h1>
 
         {!reduce ? (
           <a
             href="#visit"
-            className="motion-safe-only absolute bottom-6 right-4 inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] text-wall/70 sm:bottom-10 sm:right-8"
+            className="motion-safe-only absolute bottom-6 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 text-[11px] font-medium tracking-[0.18em] text-ink/70 sm:bottom-10"
             data-cursor="hover"
           >
             SCROLL
@@ -205,7 +151,7 @@ export function Hero() {
             </motion.span>
           </a>
         ) : null}
-      </motion.div>
+      </div>
     </section>
   );
 }

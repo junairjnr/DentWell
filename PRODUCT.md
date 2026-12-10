@@ -76,3 +76,9 @@ Photographs saved from that public gallery into `public/clinic/`. A clinical sof
 ## Accessibility & Inclusion
 
 The site respects reduced motion, keeps text contrast on the ivory and slate surfaces, and uses semantic controls for booking. No further product-specific access standard was set.
+
+## Working notes for agents
+
+Home visual direction after the Dec 2026 pass: keep the public home page light. Charcoal bands on hero, trust, reviews, and footer were replaced with ivory, cream, sage, and champagne gold. Photographs stay uncovered by dark gradients. Booking, APIs, hours, and content contracts are unchanged. Shared footer and gallery also use the light palette on inner pages.
+
+Home content pass: the exceptional hero panel is hidden. Book appointment and Explore treatments are floating actions on public pages, and stay off `/book` and `/admin` so they do not cover the wizard or desk. The same two actions also appear once as an opening prompt for about 6 seconds; closing it keeps it hidden on later visits. “Care at DENTWELL” is a treatment tile grid fed by existing content records. Tiles use drawn treatment icons, not photographs, and still open the existing treatment pages. Visit shortcuts and a FAQ use only this clinic’s phones, hours, booking rules, and listed treatments. Do not import another clinic’s patient counts, doctor totals, testimonials, or equipment claims.
